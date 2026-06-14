@@ -1,16 +1,16 @@
 #!/bin/bash
 
-# בדיקה אם המשתמש הזין נתיב לקובץ וידאו
+# Check if the user provided a video file path
 if [ -z "$1" ]; then
   echo "Error: Please provide a video file."
   echo "Usage: ./run.sh <video_name.mp4>"
   exit 1
 fi
 
-# מתן הרשאה לתצוגת חלונות גרפיים מתוך הקונטיינר
+# Grant permissions for graphical interface (GUI) display from the container
 xhost +local:docker
 
-# הרצת הקונטיינר עם מיפוי חומרה, תצוגה ותיקיות
+# Run the container with hardware, display, and volume mappings
 docker run -it --rm \
   --gpus all \
   -e DISPLAY=$DISPLAY \
